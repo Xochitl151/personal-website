@@ -16,6 +16,6 @@
 | assets 原件 | public 路径 |
 |-------------|-------------|
 | `认证杯-2023-….pdf` | `/files/credentials/certification-cup-2023-second-prize.pdf` |
-| `CET4.pdf` | `/files/credentials/cet4.pdf` |
+| `cet4.jpg` | `/files/credentials/cet4.jpg` |
 | 学籍验证报告 | `/files/credentials/xuexin-enrollment-verification.pdf` |
 | `teddy-cup-award-B.png` | `/images/projects/special-food/teddy-cup-award-b.png` |
