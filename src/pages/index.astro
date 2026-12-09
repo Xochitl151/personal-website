@@ -15,7 +15,7 @@ const projects = (await getCollection('projects')).sort(
     <div class="hero__atmosphere" aria-hidden="true"></div>
     <div class="container hero__grid">
       <div class="hero__copy">
-        <p class="hero__eyebrow">作品集 · 数据分析</p>
+        <p class="hero__eyebrow">作品集 · 软件开发</p>
         <h1 class="hero__title">{site.name}</h1>
         <p class="hero__tagline">{site.tagline}</p>
         <p class="hero__support">{site.taglineSupport}</p>
@@ -36,7 +36,7 @@ const projects = (await getCollection('projects')).sort(
             <span></span>
           </div>
           <div class="hero__stage-main">
-            <AnalysisBoard label="用户套餐 · 看板预览" variant="packages" />
+            <AnalysisBoard label="客服工作台 · 预览" variant="helpdesk" />
           </div>
         </div>
       </div>
@@ -52,7 +52,7 @@ const projects = (await getCollection('projects')).sort(
       <header class="cases__head reveal">
         <p class="cases__eyebrow">作品</p>
         <h2>项目案例</h2>
-        <p class="cases__lead">先看结论，再点开页内看板与证据。</p>
+        <p class="cases__lead">先看结论，再点开页内截图与证据。</p>
       </header>
       <div class="cases__grid">
         {
@@ -360,7 +360,7 @@ const projects = (await getCollection('projects')).sort(
 
   @media (min-width: 800px) {
     .cases__grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.15rem;
       align-items: stretch;
     }

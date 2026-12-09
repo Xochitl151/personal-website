@@ -9,7 +9,7 @@ dateLabel: "2024.09 – 2024.11"
 tags: [泰迪杯, Python, pdfplumber, 可视化, Pandas]
 kind: contest
 featured: true
-order: 2
+order: 4
 metrics:
   - label: 赛题
     value: 泰迪杯 B 题

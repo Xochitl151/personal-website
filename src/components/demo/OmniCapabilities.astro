@@ -1,0 +1,281 @@
+---
+const features = [
+  {
+    id: 'inbox',
+    title: '客服闭环',
+    blurb: 'Widget · Inbox · 工单接管',
+    detail:
+      '买家从站点咨询入口进线，商家在统一 Inbox 处理会话与工单，支持人工接管和内部回复。',
+  },
+  {
+    id: 'agent',
+    title: '受控 Agent',
+    blurb: '分诊 · 工具白名单 · 审批',
+    detail:
+      '编排为 Triage → Specialist → Safety Gate → Tool → 回复。退款、取消、改地址、补发只创建内部审批请求，模型不能直接改外部平台。',
+  },
+  {
+    id: 'rag',
+    title: 'RAG 证据',
+    blurb: '混合检索 · 引用 · 工作台',
+    detail:
+      '混合检索，回复带引用，并在 RAG 工作台核对检索质量与证据是否足够。',
+  },
+  {
+    id: 'eval',
+    title: '评测',
+    blurb: '200 条用例 · 可回放',
+    detail:
+      '两租户共 200 条评测用例，用来核对工具选择、引用覆盖和异常拦截。咨询入口与商家工作台已接通；外部电商渠道按实际接入进度展示。',
+  },
+];
+---
+
+<section class="demo reveal" data-demo="omni-caps" aria-label="能力模块">
+  <div class="demo__head">
+    <h2>能力模块</h2>
+    <p class="demo__hint">工程能力说明 · 证据见上方截图</p>
+  </div>
+
+  <div class="feat">
+    <div class="feat__nav" role="tablist" aria-label="能力模块">
+      {
+        features.map((f, i) => (
+          <button
+            type="button"
+            class:list={['feat__tab', i === 0 && 'is-active']}
+            role="tab"
+            aria-selected={i === 0 ? 'true' : 'false'}
+            data-omni-tab={f.id}
+          >
+            <span class="feat__tab-title">{f.title}</span>
+            <span class="feat__tab-blurb">{f.blurb}</span>
+          </button>
+        ))
+      }
+    </div>
+    <div class="feat__panel">
+      {
+        features.map((f, i) => (
+          <div
+            class:list={['feat__pane', i === 0 && 'is-active']}
+            role="tabpanel"
+            data-omni-pane={f.id}
+            hidden={i !== 0}
+          >
+            <h3>{f.title}</h3>
+            <p>{f.detail}</p>
+          </div>
+        ))
+      }
+      <div class="feat__mock" aria-hidden="true">
+        <div class="mock__bar">
+          <span class="mock__dot" />
+          <span class="mock__dot" />
+          <span class="mock__dot" />
+          <span class="mock__search">客服 Inbox · 待处理会话</span>
+        </div>
+        <div class="mock__filters">
+          <span>分诊</span>
+          <span>订单工具</span>
+          <span>审批</span>
+        </div>
+        <div class="mock__rows">
+          <div class="mock__row" />
+          <div class="mock__row" />
+          <div class="mock__row mock__row--dim" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector('[data-demo="omni-caps"]');
+  if (root) {
+    const tabs = root.querySelectorAll('[data-omni-tab]');
+    const panes = root.querySelectorAll('[data-omni-pane]');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const id = tab.getAttribute('data-omni-tab');
+        tabs.forEach((t) => {
+          const on = t === tab;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        panes.forEach((pane) => {
+          const on = pane.getAttribute('data-omni-pane') === id;
+          pane.classList.toggle('is-active', on);
+          pane.toggleAttribute('hidden', !on);
+        });
+      });
+    });
+  }
+</script>
+
+<style>
+  .feat {
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 720px) {
+    .feat {
+      grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
+      align-items: stretch;
+    }
+  }
+
+  .feat__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .feat__tab {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 0.85rem;
+    text-align: left;
+    font: inherit;
+    color: var(--color-text);
+    background: var(--color-bg);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .feat__tab:hover,
+  .feat__tab.is-active {
+    background: var(--color-accent-soft);
+    box-shadow: inset 0 0 0 1.5px var(--color-accent);
+  }
+
+  .feat__tab-title {
+    display: block;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+
+  .feat__tab-blurb {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.78rem;
+    color: var(--color-muted);
+    line-height: 1.4;
+  }
+
+  .feat__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--color-bg);
+    border-radius: 12px;
+  }
+
+  .feat__pane h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+  }
+
+  .feat__pane p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--color-muted);
+  }
+
+  .feat__mock {
+    margin-top: auto;
+    padding: 0.85rem;
+    background: var(--color-surface);
+    border-radius: 12px;
+  }
+
+  .mock__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 0.65rem;
+    padding: 0.45rem 0.6rem;
+    background: var(--color-bg);
+    border-radius: 980px;
+  }
+
+  .mock__dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: #d2d2d7;
+  }
+
+  .mock__search {
+    margin-left: 0.35rem;
+    font-size: 0.78rem;
+    color: var(--color-muted);
+  }
+
+  .mock__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .mock__filters span {
+    padding: 0.2rem 0.55rem;
+    font-size: 0.72rem;
+    color: var(--color-muted);
+    background: var(--color-bg);
+    border-radius: 980px;
+  }
+
+  .mock__rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .mock__row {
+    height: 0.65rem;
+    border-radius: 4px;
+    background: linear-gradient(
+      90deg,
+      #ccfbf1 0%,
+      #99f6e4 35%,
+      #e7e5e4 70%,
+      #ccfbf1 100%
+    );
+    background-size: 200% 100%;
+    animation: omni-mock-shimmer 2.2s ease-in-out infinite;
+  }
+
+  .mock__row:nth-child(2) {
+    animation-delay: 0.15s;
+    width: 88%;
+  }
+
+  .mock__row--dim {
+    opacity: 0.45;
+    width: 72%;
+    animation-delay: 0.3s;
+  }
+
+  @keyframes omni-mock-shimmer {
+    0% {
+      background-position: 100% 0;
+    }
+    100% {
+      background-position: -100% 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mock__row {
+      animation: none;
+      background: linear-gradient(90deg, #ccfbf1, #e7e5e4 70%);
+    }
+  }
+</style>

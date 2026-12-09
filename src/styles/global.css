@@ -188,6 +188,12 @@ ol {
   border-color: #5eead4;
 }
 
+.tag--engineering {
+  color: #0f766e;
+  background: #ecfdf5;
+  border-color: #5eead4;
+}
+
 .tag--side {
   color: #57534e;
   background: #fafaf9;

@@ -1,6 +1,6 @@
 # 个人作品集站
 
-Astro 静态站 · 数据分析作品集（三案：套餐分析 · 招投标建站 · 泰迪杯）。
+Astro 静态站 · 软件开发作品集（首页主推 OmniMerchant 与招投标建站）。
 
 ```bash
 npm install

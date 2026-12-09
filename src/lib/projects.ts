@@ -2,6 +2,7 @@ export const projectKinds = {
   intern: { label: '实习交付', tagClass: 'tag--intern' },
   independent: { label: '数据案例', tagClass: 'tag--independent' },
   contest: { label: '竞赛作品', tagClass: 'tag--contest' },
+  engineering: { label: '工程实践', tagClass: 'tag--engineering' },
   side: { label: '副线', tagClass: 'tag--side' },
 } as const;
 
@@ -11,6 +12,9 @@ export type ProjectKind = keyof typeof projectKinds;
 const skillTagSet = new Set([
   'SQL',
   'Python',
+  'Java',
+  'Spring',
+  'Vue',
   'Tableau',
   'Pandas',
   'pdfplumber',

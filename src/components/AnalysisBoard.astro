@@ -6,8 +6,8 @@
 interface Props {
   size?: 'hero' | 'compact';
   label?: string;
-  /** packages：套餐/在网；keywords：关键词；funnel：漏斗 */
-  variant?: 'packages' | 'keywords' | 'funnel';
+  /** packages：套餐/在网；keywords：关键词；funnel：漏斗；helpdesk：客服工作台 */
+  variant?: 'packages' | 'keywords' | 'funnel' | 'helpdesk';
 }
 
 const {
@@ -46,6 +46,16 @@ const presets = {
     bars: [92, 64, 41, 28, 18],
     chartLabel: '漏斗留存',
     chips: ['渠道', '步骤', '日期'],
+  },
+  helpdesk: {
+    kpis: [
+      { label: 'CONTRACT', value: '200' },
+      { label: '通过率', value: '100%' },
+      { label: '渠道', value: 'Widget' },
+    ],
+    bars: [90, 74, 58, 40, 26],
+    chartLabel: '客服闭环',
+    chips: ['Inbox', 'Agent', 'RAG'],
   },
 } as const;
 

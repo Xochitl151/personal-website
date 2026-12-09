@@ -9,7 +9,7 @@ dateLabel: "2025.08 – 2025.12"
 tags: [广电场景, Python, Tableau, 用户分析]
 kind: independent
 featured: true
-order: 1
+order: 3
 metrics:
   - label: 数据
     value: Telco 7043

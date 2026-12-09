@@ -39,6 +39,7 @@ const demoSchema = z.enum([
   'chart-gallery',
   'feature-explorer',
   'ai-workflow',
+  'omni-capabilities',
 ]);
 
 const projects = defineCollection({
@@ -58,7 +59,7 @@ const projects = defineCollection({
     /** 展示用时段，如 2025.08 – 2025.12；缺省则用 date 年月 */
     dateLabel: z.string().optional(),
     tags: z.array(z.string()).default([]),
-    kind: z.enum(['intern', 'independent', 'contest', 'side']),
+    kind: z.enum(['intern', 'independent', 'contest', 'side', 'engineering']),
     featured: z.boolean().default(false),
     order: z.number().default(0),
     /** 页脚说明，如公开数据来源 */

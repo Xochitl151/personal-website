@@ -28,7 +28,7 @@ const items = charts.map((chart, index) => ({
 }));
 
 const tabs = [
-  { id: 'charts', label: '分析图表' },
+  { id: 'charts', label: '图库' },
   ...(awardSrc ? [{ id: 'award', label: '获奖证明' }] : []),
 ];
 
@@ -43,9 +43,9 @@ const chartData = items.map(({ src, alt, label, proves, limits, next }) => ({
 
 ---
 
-<section class="demo reveal" data-demo="chart-gallery" aria-label="分析图库">
+<section class="demo reveal" data-demo="chart-gallery" aria-label="图库">
   <div class="demo__head">
-    <h2>分析图库</h2>
+    <h2>图库</h2>
   </div>
 
   {
